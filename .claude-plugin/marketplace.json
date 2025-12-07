@@ -1,0 +1,19 @@
+{
+    "name": "study-kuzu-cli",
+    "owner": {
+        "name": "Dennis Vriend",
+        "email": "dvriend@ilionx.com",
+        "url": "https://github.com/dnvriend"
+    },
+    "metadata": {
+        "description": "Marketplace for study-kuzu-cli CLI plugin - A study project to learn kuzu",
+        "version": "0.1.0"
+    },
+    "plugins": [
+        {
+            "name": "study-kuzu-cli",
+            "source": "./plugins/study-kuzu-cli",
+            "description": "A study project to learn kuzu"
+        }
+    ]
+}
