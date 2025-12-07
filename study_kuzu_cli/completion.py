@@ -1,7 +1,36 @@
-"""Completion command for study-kuzu-cli.
+"""Shell completion command for study-kuzu-cli.
 
-Note: This code was generated with assistance from AI coding tools
-and has been reviewed and tested by a human.
+Generates shell completion scripts for bash, zsh, and fish shells
+using Click's built-in completion system.
+
+This module provides:
+- completion_command: Click command to generate completion scripts
+
+Key Components:
+- completion_command: Generate completion script for specified shell
+
+Dependencies:
+- click: CLI framework with shell completion support
+- click.shell_completion: Completion classes for different shells
+
+Related Modules:
+- cli: Registers completion_command as subcommand
+
+Supported Shells:
+- Bash (≥ 4.4): Uses bash-completion
+- Zsh (any recent): Uses zsh completion system
+- Fish (≥ 3.0): Uses fish completion system
+- PowerShell: Not supported by Click
+
+Example:
+    >>> # Generate bash completion
+    >>> # study-kuzu-cli completion bash
+    >>> # Generate zsh completion
+    >>> # study-kuzu-cli completion zsh
+
+Note:
+    This code was generated with assistance from AI coding tools
+    and has been reviewed and tested by a human.
 """
 
 import click
@@ -13,7 +42,21 @@ from click.shell_completion import BashComplete, FishComplete, ShellComplete, Zs
 def completion_command(shell: str) -> None:
     """Generate shell completion script.
 
-    SHELL: The shell type (bash, zsh, fish)
+    Outputs a shell-specific completion script to stdout.
+    Redirect or eval the output to enable completions.
+
+    Args:
+        shell: Shell type (bash, zsh, fish).
+
+    Raises:
+        click.BadParameter: If unsupported shell type provided.
+
+    Calls:
+        BashComplete/ZshComplete/FishComplete: Generate completion script
+        click.echo: Output script to stdout
+
+    Called By:
+        cli.main: When 'study-kuzu-cli completion' is invoked
 
     Install instructions:
 

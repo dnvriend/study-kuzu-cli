@@ -48,7 +48,7 @@ build: ## Build package (force rebuild)
 
 install-global: build ## Install globally with uv tool (rebuilds first to avoid cache issues)
 	-uv tool uninstall study-kuzu-cli 2>/dev/null
-	uv tool install . --reinstall
+	uv tool install . --reinstall --force
 
 uninstall-global: ## Uninstall global installation
 	uv tool uninstall study-kuzu-cli
